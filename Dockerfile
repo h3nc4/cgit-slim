@@ -19,7 +19,7 @@
 ARG CGIT_VERSION="1.3"
 ARG GIT_VERSION="2.56.1"
 ARG FCGIWRAP_VERSION="99c942c90063c73734e56bacaa65f947772d9186"
-ARG OPENSSH_VERSION="10.6p1"
+ARG OPENSSH_VERSION="10.6p2"
 
 ARG USER="1000"
 ARG GROUP="1000"
@@ -190,7 +190,7 @@ RUN gcc -static -O2 -o /init ./init.c && \
 
 ################################################################################
 # Nginx Stage
-FROM h3nc4/nginx-slim:latest@sha256:06fbde3fae0a2d62eff76173a1aeb3c2041ed3154c650e2e835f96b9972fca83 AS nginx
+FROM h3nc4/nginx-slim:latest@sha256:5535dae2e5a7f92e2c79b0bfad9bc91881085f9b34f0a94596483e25a6ea279e AS nginx
 
 ################################################################################
 # Assemble Root Filesystem
