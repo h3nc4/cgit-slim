@@ -28,7 +28,7 @@ ARG CGIT_ROOT="/var/www/cgit"
 
 ################################################################################
 # Base Build Stage
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS base
+FROM docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS base
 
 RUN apk add \
   build-base \
@@ -190,11 +190,11 @@ RUN gcc -static -O2 -o /init ./init.c && \
 
 ################################################################################
 # Nginx Stage
-FROM h3nc4/nginx-slim:latest@sha256:3575b521d700e7e0149c96c3eb667a72dbc4c42b7069b79ab6d143a48cfa1870 AS nginx
+FROM docker.io/h3nc4/nginx-slim:latest@sha256:3575b521d700e7e0149c96c3eb667a72dbc4c42b7069b79ab6d143a48cfa1870 AS nginx
 
 ################################################################################
 # Assemble Root Filesystem
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS rootfs-builder
+FROM docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS rootfs-builder
 ARG CGIT_VERSION
 ARG CGIT_ROOT
 ARG USER

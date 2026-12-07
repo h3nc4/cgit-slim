@@ -20,7 +20,7 @@ docker run -d \
   -p 8080:80 \
   -v "${PWD}/repos.list:/etc/cgit/repos.list:ro" \
   -v git-data:/var/lib/git \
-  h3nc4/cgit-slim
+  docker.io/h3nc4/cgit-slim
 ```
 
 nginx listens on port 80 inside the container. The first clone appears at `http://localhost:8080` once the daemon has fetched it. A large repository needs minutes on that first pass, and the page is empty until the clone completes.
