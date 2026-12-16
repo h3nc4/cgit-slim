@@ -190,7 +190,7 @@ RUN gcc -static -O2 -o /init ./init.c && \
 
 ################################################################################
 # Nginx Stage
-FROM docker.io/h3nc4/nginx-slim:latest@sha256:3575b521d700e7e0149c96c3eb667a72dbc4c42b7069b79ab6d143a48cfa1870 AS nginx
+FROM docker.io/h3nc4/nginx-slim:latest@sha256:d3b23a075822d018b00c8be9088e9966b6ff433581c1798e38f95a4db57126ac AS nginx
 
 ################################################################################
 # Assemble Root Filesystem
